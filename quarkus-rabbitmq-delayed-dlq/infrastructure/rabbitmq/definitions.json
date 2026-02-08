@@ -1,0 +1,108 @@
+{
+  "rabbit_version": "4.2.3",
+  "vhosts": [
+    {
+      "name": "/",
+      "description": "Default virtual host",
+      "metadata": {
+        "description": "Default virtual host",
+        "tags": [],
+        "default_queue_type": "classic"
+      },
+      "tags": []
+    }
+  ],
+  "users": [
+    {
+      "name": "firqua",
+      "password_hash": "ANfEoCUbO46PsONB3pSFFHFy1Etgo8yVOCUIJJEAv307N/C2",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": [
+        "administrator"
+      ],
+      "limits": {}
+    }
+  ],
+  "permissions": [
+    {
+      "user": "firqua",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ],
+  "exchanges": [
+    {
+      "name": "activation-exchange",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "queues": [
+    {
+      "name": "activation-requests",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "activation-exchange",
+        "x-dead-letter-routing-key": "activation-delayed",
+        "x-queue-type": "classic"
+      }
+    },
+    {
+      "name": "activation-requests-delay",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "activation-exchange",
+        "x-dead-letter-routing-key": "activation-request",
+        "x-message-ttl": 3000
+      }
+    },
+    {
+      "name": "activation-responses",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "classic"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "source": "activation-exchange",
+      "vhost": "/",
+      "destination": "activation-requests",
+      "destination_type": "queue",
+      "routing_key": "activation-request",
+      "arguments": {
+      }
+    },
+    {
+      "source": "activation-exchange",
+      "vhost": "/",
+      "destination": "activation-requests-delay",
+      "destination_type": "queue",
+      "routing_key": "activation-delayed",
+      "arguments": {
+      }
+    },
+    {
+      "source": "activation-exchange",
+      "vhost": "/",
+      "destination": "activation-responses",
+      "destination_type": "queue",
+      "routing_key": "activation-response",
+      "arguments": {
+      }
+    }
+  ]
+}

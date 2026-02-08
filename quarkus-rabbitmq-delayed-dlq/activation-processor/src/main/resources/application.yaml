@@ -1,0 +1,30 @@
+rabbitmq-host: localhost
+rabbitmq-port: 5672
+rabbitmq-username: firqua
+rabbitmq-password: firqua1234
+
+mp:
+  messaging:
+    incoming:
+      activation-requests:
+        connector: smallrye-rabbitmq
+        content_type: application/json
+        queue:
+          name: activation-requests
+          declare: false
+        exchange:
+          name: activation-exchange
+          declar/e: false
+        max-outstanding-messages: 100
+    outgoing:
+      activation-responses:
+        connector: smallrye-rabbitmq
+        content_type: application/json
+        exchange:
+          name: activation-exchange
+        default-routing-key: activation-response
+
+
+quarkus:
+  http:
+    port: 9090
