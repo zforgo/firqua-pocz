@@ -1,0 +1,57 @@
+---
+openapi: 3.1.0
+components:
+  schemas:
+    AssetDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+    BaseFilterResponse:
+      type: object
+      properties:
+        total:
+          type: number
+          format: int64
+        pageCount:
+          type: number
+          format: int64
+        hasTotals:
+          type: boolean
+    AssetFilterResponse:
+      allOf:
+      - $ref: "#/components/schemas/BaseFilterResponse"
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/AssetDto"
+paths:
+  /assets:
+    get:
+      parameters:
+      - name: filter_Name
+        in: query
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Filtered result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AssetFilterResponse"
+      summary: Filter
+      tags:
+      - Asset Resource
+info:
+  title: quarkus-openapi-response-generics API
+  version: 999-SNAPSHOT
+servers:
+- url: http://localhost:8080
+  description: Auto generated value
+- url: http://0.0.0.0:8080
+  description: Auto generated value

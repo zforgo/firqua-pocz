@@ -1,0 +1,4 @@
+quarkus:
+
+  smallrye-openapi:
+    store-schema-directory: ./generated-openapi
