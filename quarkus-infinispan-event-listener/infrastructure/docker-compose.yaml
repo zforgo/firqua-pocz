@@ -1,0 +1,14 @@
+name: infinispan-event-listener
+services:
+  infinispan:
+    image: infinispan/server:16.1
+    ports:
+      - "11222:11222"
+    environment:
+      USER: firqua
+      PASS: firqua1234
+    volumes:
+      - ./infinispan/cache-definitions.xml:/opt/infinispan/server/conf/cache-definitions.xml
+    command:
+      - "-c infinispan.xml"
+      - "-c cache-definitions.xml"

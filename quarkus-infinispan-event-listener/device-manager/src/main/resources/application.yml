@@ -1,0 +1,8 @@
+quarkus:
+  infinispan-client:
+    hosts: localhost:11222
+    username: firqua
+    password: firqua1234
+    cache:
+      devices:
+        configuration-resource: cache-devices.xml

@@ -1,0 +1,13 @@
+quarkus:
+  http:
+    port: 9080
+
+  infinispan-client:
+    hosts: localhost:11222
+    username: firqua
+    password: firqua1234
+    cache:
+      devices:
+        configuration-resource: cache-definition.xml
+      device-monitoring-items:
+        configuration-resource: cache-definition.xml

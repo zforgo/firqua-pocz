@@ -1,0 +1,22 @@
+<infinispan
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="urn:infinispan:config:16.1 https://infinispan.org/schemas/infinispan-config-16.1.xsd
+                            urn:infinispan:server:16.1 https://infinispan.org/schemas/infinispan-server-16.1.xsd"
+        xmlns="urn:infinispan:config:16.1"
+        xmlns:server="urn:infinispan:server:16.1">
+
+    <cache-container statistics="true">
+        <distributed-cache name="devices" owners="2">
+            <encoding>
+                <key media-type="application/x-protostream"/>
+                <value media-type="application/x-protostream"/>
+            </encoding>
+        </distributed-cache>
+        <distributed-cache name="device-monitoring-items" owners="2">
+            <encoding>
+                <key media-type="application/x-protostream"/>
+                <value media-type="application/x-protostream"/>
+            </encoding>
+        </distributed-cache>
+    </cache-container>
+</infinispan>
