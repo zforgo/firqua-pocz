@@ -1,0 +1,162 @@
+{
+  "rabbit_version": "4.2.3",
+  "rabbitmq_version": "4.2.3",
+  "product_name": "RabbitMQ",
+  "product_version": "4.2.3",
+  "rabbitmq_definition_format": "cluster",
+  "original_cluster_name": "rabbit@bfc19d45dee1",
+  "explanation": "Definitions of cluster 'rabbit@bfc19d45dee1'",
+  "users": [
+    {
+      "name": "firqua",
+      "password_hash": "ANfEoCUbO46PsONB3pSFFHFy1Etgo8yVOCUIJJEAv307N/C2",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": [
+        "administrator"
+      ],
+      "limits": {}
+    }
+  ],
+  "vhosts": [
+    {
+      "name": "/",
+      "description": "Default virtual host",
+      "metadata": {
+        "description": "Default virtual host",
+        "tags": [],
+        "default_queue_type": "classic"
+      },
+      "tags": []
+    }
+  ],
+  "permissions": [
+    {
+      "user": "firqua",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ],
+  "topic_permissions": [],
+  "parameters": [],
+  "global_parameters": [
+    {
+      "name": "cluster_tags",
+      "value": []
+    },
+    {
+      "name": "internal_cluster_id",
+      "value": "rabbitmq-cluster-id-zIn-hhXZvEJO9XFvIhVMHA"
+    }
+  ],
+  "policies": [],
+  "queues": [
+    {
+      "name": "queued-jobs",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "classic"
+      }
+    },
+    {
+      "name": "scheduled-jobs",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "scheduler-exchange",
+        "x-dead-letter-routing-key": "queued",
+        "x-queue-type": "classic"
+      }
+    },
+    {
+      "name": "temp",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "classic"
+      }
+    }
+  ],
+  "exchanges": [
+    {
+      "name": "scheduler-dispatcher-default-exchange",
+      "vhost": "/",
+      "type": "direct",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "scheduler-dispatcher-exchange",
+      "vhost": "/",
+      "type": "headers",
+      "durable": true,
+      "auto_delete": false,
+      "internal": true,
+      "arguments": {}
+    },
+    {
+      "name": "scheduler-exchange",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "bindings": [
+    {
+      "source": "scheduler-dispatcher-exchange",
+      "vhost": "/",
+      "destination": "temp",
+      "destination_type": "queue",
+      "routing_key": "",
+      "arguments": {
+        "job-group": "temp",
+        "x-match": "all"
+      }
+    },
+    {
+      "source": "scheduler-dispatcher-exchange",
+      "vhost": "/",
+      "destination": "queued-jobs",
+      "destination_type": "queue",
+      "routing_key": "",
+      "arguments": {
+        "job-group": "default",
+        "x-match": "all"
+      }
+    },
+    {
+      "source": "scheduler-exchange",
+      "vhost": "/",
+      "destination": "scheduler-dispatcher-exchange",
+      "destination_type": "exchange",
+      "routing_key": "queued",
+      "arguments": {}
+    },
+    {
+      "source": "scheduler-dispatcher-default-exchange",
+      "vhost": "/",
+      "destination": "queued-jobs",
+      "destination_type": "queue",
+      "routing_key": "",
+      "arguments": {}
+    },
+    {
+      "source": "scheduler-exchange",
+      "vhost": "/",
+      "destination": "scheduled-jobs",
+      "destination_type": "queue",
+      "routing_key": "scheduled",
+      "arguments": {}
+    }
+  ]
+}

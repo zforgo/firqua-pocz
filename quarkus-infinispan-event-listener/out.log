@@ -1,0 +1,150 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] quarkus-infinispan-event-listener                                  [pom]
+[INFO] device-shared-model                                                [jar]
+[INFO] device-manager                                                 [quarkus]
+[INFO] device-connector                                               [quarkus]
+[INFO] 
+[INFO] -------< qa.selectron.firqua:quarkus-infinispan-event-listener >--------
+[INFO] Building quarkus-infinispan-event-listener 0.0.1-SNAPSHOT          [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ quarkus-infinispan-event-listener ---
+[INFO] 
+[INFO] --------------< qa.selectron.firqua:device-shared-model >---------------
+[INFO] Building device-shared-model 0.0.1-SNAPSHOT                        [2/4]
+[INFO]   from device-shared-model/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ device-shared-model ---
+[INFO] Deleting /work/source/firqua-pocz/quarkus-infinispan-event-listener/device-shared-model/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ device-shared-model ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- quarkus:3.31.4:generate-code (default) @ device-shared-model ---
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ device-shared-model ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- quarkus:3.31.4:generate-code-tests (default) @ device-shared-model ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ device-shared-model ---
+[INFO] skip non existing resourceDirectory /work/source/firqua-pocz/quarkus-infinispan-event-listener/device-shared-model/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ device-shared-model ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ device-shared-model ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- jar:3.3.0:jar (default-jar) @ device-shared-model ---
+[INFO] Building jar: /work/source/firqua-pocz/quarkus-infinispan-event-listener/device-shared-model/target/device-shared-model-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- quarkus:3.31.4:native-image-agent (default) @ device-shared-model ---
+[INFO] 
+[INFO] -----------------< qa.selectron.firqua:device-manager >-----------------
+[INFO] Building device-manager 0.0.1-SNAPSHOT                             [3/4]
+[INFO]   from device-manager/pom.xml
+[INFO] ------------------------------[ quarkus ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ device-manager ---
+[INFO] Deleting /work/source/firqua-pocz/quarkus-infinispan-event-listener/device-manager/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ device-manager ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- quarkus:3.31.4:generate-code (default-generate-code) @ device-manager ---
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ device-manager ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ device-manager ---
+[INFO] skip non existing resourceDirectory /work/source/firqua-pocz/quarkus-infinispan-event-listener/device-manager/src/test/resources
+[INFO] 
+[INFO] --- quarkus:3.31.4:generate-code-tests (default-generate-code-tests) @ device-manager ---
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ device-manager ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ device-manager ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- quarkus:3.31.4:build (default-build) @ device-manager ---
+[WARNING] [io.quarkus.arc.deployment.SplitPackageProcessor] Detected a split package usage which is considered a bad practice and should be avoided. Following packages were detected in multiple archives: 
+- "qa.selectron.firqua" found in [qa.selectron.firqua:device-manager:0.0.1-SNAPSHOT, qa.selectron.firqua:device-shared-model:0.0.1-SNAPSHOT]
+[INFO] [io.quarkus.deployment.QuarkusAugmentor] Quarkus augmentation completed in 2444ms
+[INFO] 
+[INFO] --- failsafe:3.5.4:integration-test (default) @ device-manager ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- quarkus:3.31.4:native-image-agent (default-native-image-agent) @ device-manager ---
+[INFO] 
+[INFO] --- failsafe:3.5.4:verify (default) @ device-manager ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] ----------------< qa.selectron.firqua:device-connector >----------------
+[INFO] Building device-connector 0.0.1-SNAPSHOT                           [4/4]
+[INFO]   from device-connector/pom.xml
+[INFO] ------------------------------[ quarkus ]-------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ device-connector ---
+[INFO] Deleting /work/source/firqua-pocz/quarkus-infinispan-event-listener/device-connector/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ device-connector ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- quarkus:3.31.4:generate-code (default-generate-code) @ device-connector ---
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ device-connector ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug parameters release 21] to target/classes
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ device-connector ---
+[INFO] skip non existing resourceDirectory /work/source/firqua-pocz/quarkus-infinispan-event-listener/device-connector/src/test/resources
+[INFO] 
+[INFO] --- quarkus:3.31.4:generate-code-tests (default-generate-code-tests) @ device-connector ---
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ device-connector ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ device-connector ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- quarkus:3.31.4:build (default-build) @ device-connector ---
+[WARNING] [io.quarkus.arc.deployment.SplitPackageProcessor] Detected a split package usage which is considered a bad practice and should be avoided. Following packages were detected in multiple archives: 
+- "qa.selectron.firqua" found in [qa.selectron.firqua:device-connector:0.0.1-SNAPSHOT, qa.selectron.firqua:device-shared-model:0.0.1-SNAPSHOT]
+[INFO] [io.quarkus.deployment.QuarkusAugmentor] Quarkus augmentation completed in 1720ms
+[INFO] 
+[INFO] --- failsafe:3.5.4:integration-test (default) @ device-connector ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- quarkus:3.31.4:native-image-agent (default-native-image-agent) @ device-connector ---
+[INFO] 
+[INFO] --- failsafe:3.5.4:verify (default) @ device-connector ---
+[INFO] Tests are skipped.
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for quarkus-infinispan-event-listener 0.0.1-SNAPSHOT:
+[INFO] 
+[INFO] quarkus-infinispan-event-listener .................. SUCCESS [  0.061 s]
+[INFO] device-shared-model ................................ SUCCESS [  3.320 s]
+[INFO] device-manager ..................................... SUCCESS [  5.242 s]
+[INFO] device-connector ................................... SUCCESS [  3.435 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.108 s
+[INFO] Finished at: 2026-03-09T12:29:12+01:00
+[INFO] ------------------------------------------------------------------------

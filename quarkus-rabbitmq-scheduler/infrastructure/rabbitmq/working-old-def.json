@@ -1,0 +1,85 @@
+{
+  "rabbit_version": "4.2.3",
+  "vhosts": [
+    {
+      "name": "/",
+      "description": "Default virtual host",
+      "metadata": {
+        "description": "Default virtual host",
+        "tags": [],
+        "default_queue_type": "classic"
+      },
+      "tags": []
+    }
+  ],
+  "users": [
+    {
+      "name": "firqua",
+      "password_hash": "ANfEoCUbO46PsONB3pSFFHFy1Etgo8yVOCUIJJEAv307N/C2",
+      "hashing_algorithm": "rabbit_password_hashing_sha256",
+      "tags": [
+        "administrator"
+      ],
+      "limits": {}
+    }
+  ],
+  "permissions": [
+    {
+      "user": "firqua",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    }
+  ],
+  "exchanges": [
+    {
+      "name": "scheduler-exchange",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "queues": [
+    {
+      "name": "scheduled-jobs",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-dead-letter-exchange": "scheduler-exchange",
+        "x-dead-letter-routing-key": "queued",
+        "x-queue-type": "classic"
+      }
+    },
+    {
+      "name": "queued-jobs",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false
+    }
+  ],
+  "bindings": [
+    {
+      "source": "scheduler-exchange",
+      "vhost": "/",
+      "destination": "scheduled-jobs",
+      "destination_type": "queue",
+      "routing_key": "scheduled",
+      "arguments": {
+      }
+    },
+    {
+      "source": "scheduler-exchange",
+      "vhost": "/",
+      "destination": "queued-jobs",
+      "destination_type": "queue",
+      "routing_key": "queued",
+      "arguments": {
+      }
+    }
+  ]
+}
