@@ -1,0 +1,9 @@
+find interface by ip
+/ # ip -o addr show  |grep  172.56.0.5 |grep -oEi "^\d+:.(\w*)" |cut -d" " -f2
+add ip to interface
+/ # ip address add 172.56.0.5/32 dev eth0
+or just
+/ # ip address add 172.56.0.5 dev eth0
+
+TODO
+[group]
