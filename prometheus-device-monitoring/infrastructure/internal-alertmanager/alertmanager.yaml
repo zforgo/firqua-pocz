@@ -1,0 +1,13 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: device-manager
+  group_interval: 1m
+  repeat_interval: 1m
+
+receivers:
+  - name: device-manager
+    webhook_configs:
+      - url: 'http://host.docker.internal:8080/api/monitoring/alerts'
+        send_resolved: true

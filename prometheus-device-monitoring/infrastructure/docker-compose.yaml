@@ -1,59 +1,73 @@
 name: prometheus-device-monitoring
 services:
-  sos-devices:
-    build:
-      dockerfile: ./icmp-delay/Dockerfile
+  internal-prometheus:
+    image: prom/prometheus:latest
+    container_name: internal-prometheus
+    volumes:
+      - ./internal-prometheus:/etc/prometheus
+      - internal-prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yaml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+      - '--web.console.templates=/usr/share/prometheus/consoles'
+      - '--web.enable-lifecycle'
+    ports:
+      - "39090:9090"
     networks:
-      device-sos-network:
-        ipv4_address: 172.56.0.2
-      device-met-network:
-        ipv4_address: 172.57.0.2
+      - internal-monitoring
+    depends_on:
+      internal-blackbox-exporter:
+        condition: service_healthy
+      internal-alertmanager:
+        condition: service_started
+
+  internal-alertmanager:
+    image: prom/alertmanager:latest
+    container_name: internal-alertmanager
+    volumes:
+      - ./internal-alertmanager/alertmanager.yaml:/etc/alertmanager/alertmanager.yaml:ro
+    command:
+      - '--config.file=/etc/alertmanager/alertmanager.yaml'
+      - '--cluster.listen-address='
+    ports:
+      - "39093:9093"
+    networks:
+      - internal-monitoring
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  internal-blackbox-exporter:
+    image: prom/blackbox-exporter:latest
+    container_name: internal-blackbox-exporter
+    hostname: internal-blackbox-exporter
+    ports:
+      - "39115:9115"
+    volumes:
+      - ./internal-blackbox-exporter/config.yaml:/etc/blackbox_exporter/config.yaml:ro
+    command:
+      - '--config.file=/etc/blackbox_exporter/config.yaml'
+      - '--log.level=debug'
     cap_add:
-      - NET_ADMIN
+      - NET_RAW
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "--quiet", "http://localhost:9115/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    networks:
+      - internal-monitoring
 
 networks:
-  device-sos-network:
+  internal-monitoring:
     driver: bridge
     ipam:
+      driver: default
       config:
-        - subnet: 172.56.0.0/16
-#          ip_range: 172.56.4.0/24
-          gateway: 172.56.0.1
-  device-met-network:
-    driver: bridge
-    ipam:
-      config:
-        - subnet: 172.57.0.0/16
-#          ip_range: 172.57.5.0/24
-          gateway: 172.57.0.1
+        - subnet: 172.55.0.0/24
+          gateway: 172.55.0.1
+          ip_range: 172.55.0.0/24
 
-#    networks:
-#      device-sos-network:
-#        - ipv4_address: 172.28.4.2
-#        - ipv4_address: 172.28.4.3
-#        - ipv4_address: 172.28.4.4
-#        - ipv4_address: 172.28.4.5
-#      device-met-network:
-#        - ipv4_address: 172.28.5.2
-#        - ipv4_address: 172.28.5.3
-#        - ipv4_address: 172.28.5.4
-#        - ipv4_address: 172.28.5.5
-#
-#networks:
-#  device-sos-network:
-#    enable_ipv6: false
-#    ipam:
-#      driver: default
-#      config:
-#        - subnet: 172.28.0.0/16
-#          ip_range: 172.28.4.0/24
-#          gateway: 172.28.4.254
-#  device-met-network:
-#    enable_ipv6: false
-#    ipam:
-#      driver: default
-#      config:
-#        - subnet: 172.28.0.0/16
-#          ip_range: 172.28.5.0/24
-#          gateway: 172.28.5.254
-#
+volumes:
+  internal-prometheus-data:

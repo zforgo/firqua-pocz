@@ -1,0 +1,32 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - internal-alertmanager:9093
+
+rule_files:
+  - /etc/prometheus/rules/*.yaml
+
+scrape_configs:
+  # ICMP ping monitoring
+  - job_name: 'blackbox-icmp'
+    scrape_interval: 10s
+    scrape_timeout: 5s
+    metrics_path: /probe
+    params:
+      module: [icmp_ping]
+    file_sd_configs:
+      - files:
+          - /etc/prometheus/targets/*.json
+        refresh_interval: 30s
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: internal-blackbox-exporter:9115

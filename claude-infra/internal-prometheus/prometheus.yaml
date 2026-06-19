@@ -1,0 +1,34 @@
+global:
+  scrape_interval: 30s
+  scrape_timeout: 10s
+  evaluation_interval: 30s
+
+scrape_configs:
+  # ------------------------------------------------------------------
+  # ICMP monitoring via Blackbox Exporter
+  # Add or remove targets in the 'targets' list below.
+  # Each entry is a host/IP that will be pinged via ICMP.
+  # ------------------------------------------------------------------
+  - job_name: "icmp-monitoring"
+    metrics_path: /probe
+    params:
+      module: [icmp]
+    static_configs:
+      - targets:
+          # === Example targets – replace with your actual devices ===
+          - 192.168.1.1
+          - 192.168.1.2
+          - 10.0.0.1
+          - 10.0.0.2
+          - 8.8.8.8          # Google DNS (connectivity check)
+          - 1.1.1.1          # Cloudflare DNS (connectivity check)
+    relabel_configs:
+      # Puts the original target into a 'target' label
+      - source_labels: [__address__]
+        target_label: __param_target
+      # Copies the target address into the 'instance' label
+      - source_labels: [__param_target]
+        target_label: instance
+      # Points the actual scrape at the blackbox exporter
+      - target_label: __address__
+        replacement: internal-blackbox-exporter:9115

@@ -1,0 +1,9 @@
+quarkus:
+  package:
+    jar:
+      type: mutable-jar
+  live-reload:
+    password: changeit
+    url: http://localhost:8080
+greeting:
+  message: "hello"

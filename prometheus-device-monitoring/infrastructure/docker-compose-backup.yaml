@@ -1,0 +1,57 @@
+sos-devices:
+  build:
+    dockerfile: ./icmp-delay/Dockerfile
+  networks:
+    device-sos-network:
+      ipv4_address: 172.56.0.2
+    device-met-network:
+      ipv4_address: 172.57.0.2
+  cap_add:
+    - NET_ADMIN
+
+networks:
+  device-sos-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.56.0.0/16
+          #          ip_range: 172.56.4.0/24
+          gateway: 172.56.0.1
+  device-met-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.57.0.0/16
+          #          ip_range: 172.57.5.0/24
+          gateway: 172.57.0.1
+
+#    networks:
+#      device-sos-network:
+#        - ipv4_address: 172.28.4.2
+#        - ipv4_address: 172.28.4.3
+#        - ipv4_address: 172.28.4.4
+#        - ipv4_address: 172.28.4.5
+#      device-met-network:
+#        - ipv4_address: 172.28.5.2
+#        - ipv4_address: 172.28.5.3
+#        - ipv4_address: 172.28.5.4
+#        - ipv4_address: 172.28.5.5
+#
+#networks:
+#  device-sos-network:
+#    enable_ipv6: false
+#    ipam:
+#      driver: default
+#      config:
+#        - subnet: 172.28.0.0/16
+#          ip_range: 172.28.4.0/24
+#          gateway: 172.28.4.254
+#  device-met-network:
+#    enable_ipv6: false
+#    ipam:
+#      driver: default
+#      config:
+#        - subnet: 172.28.0.0/16
+#          ip_range: 172.28.5.0/24
+#          gateway: 172.28.5.254
+#

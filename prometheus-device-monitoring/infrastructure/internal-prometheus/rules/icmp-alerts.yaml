@@ -1,0 +1,11 @@
+groups:
+  - name: icmp
+    rules:
+      - alert: TargetUnreachable
+        expr: probe_success == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Target {{ $labels.instance }} is unreachable"
+          description: "ICMP probe for {{ $labels.instance }} has been failing for more than 2 minutes"
